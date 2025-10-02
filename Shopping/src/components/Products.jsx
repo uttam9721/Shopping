@@ -1,8 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import ShopByCategory from './ShopByCategory';
+import DataContext from "../context/DataContext";
 
 const Products = ({ items }) => {
+  const {addToCart}=useContext(DataContext);
+  // console.log(addToCart);
+  
   return (
    <>
    <ShopByCategory />
@@ -25,7 +29,9 @@ const Products = ({ items }) => {
                 <h5 className="card-title">{product.title}</h5>
                 <p className="product-price">{product.price}₹</p>
                 <div className="button-container">
-                  <button className="btn add-to-cart">Add To Cart</button>
+                  <button
+                  onClick={()=>addToCart(product)}
+                  className="btn add-to-cart">Add To Cart</button>
 
                 </div>
               </div>

@@ -18,7 +18,7 @@ const App = () => {
       <Route path='/product/category/:cat' element={<ProductByCategory/>} />
       <Route path='/search/:term' element={<Search_Product/>} />
       </Routes> 
-      <Trending_Slider />
+      {/* <Trending_Slider /> */}
     </>
   )
 }
